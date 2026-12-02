@@ -17,7 +17,7 @@ For each patient the system prints four things:
 3. **Reliability score (0 to 1)**: how consistent that explanation is: High, Moderate or Low. If it is Low, a warning says to rely more on clinical judgement.
 4. **What if?**: which adjustable factors (discharge destination, insulin dose, length of stay) would change the model's risk most. This is not treatment advice.
 
-A clinician dashboard comes in a later phase. For now the system runs from the terminal.
+You can see all four in the web front end (`streamlit run app.py`, or double-click `run_app.bat` on Windows), where you can also type in a new patient with a form, or print them in the terminal with `python run.py`.
 
 ## Where do the "patients" come from?
 

@@ -12,7 +12,7 @@ For a plain-language walkthrough you can present from, see **[docs/HOW_IT_WORKS.
 
 Needs Python 3.11 or newer.
 
-**Easiest (Windows):** double-click `run.bat`. The first run installs the packages; after that it explains the two demo patients in the terminal.
+**Easiest (Windows):** double-click `run_app.bat` to open the web front end in your browser, or `run.bat` for the terminal version. The first run installs the packages; after that it explains the two demo patients in the terminal.
 
 Or run it yourself:
 
@@ -21,7 +21,8 @@ python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 
-python run.py                      # explain the two demo patients
+streamlit run app.py               # open the web front end (http://localhost:8501)
+python run.py                      # explain the two demo patients (terminal)
 python run.py --patient 3923       # explain one test patient (0 to 14814)
 python run.py --random             # explain a random test patient
 python run.py --model ebm          # use the readable EBM instead of XGBoost
@@ -31,6 +32,17 @@ python run.py --test               # run the automatic tests
 ```
 
 The trained system (`artifacts/system.joblib`) and all results are already included, so nothing needs training. If the saved models can't be loaded (usually a library version mismatch), `run.py` rebuilds them automatically.
+
+## The front end
+
+`app.py` is a web front end with a pastel theme and four pages (menu on the left):
+
+- **Home**: what the system does, key numbers, and how to use it in three steps.
+- **Patient records**: a dashboard of 2,000 past hospital records (from the test set, never used for training) plus any patients you add. Filter by risk level or reliability, search by ID, and click a row to open its report.
+- **Patient report**: the chance of readmission within 30 days, the main reasons, the reliability score with a warning when it is Low, the unusual-patient warning, the "what if" result, and (for past records) what really happened.
+- **Add patient**: a form for a new patient. Saving stores the patient in `data/my_patients.csv` and analyses them straight away. The model does not learn from new patients.
+
+Switch between XGBoost and EBM in the sidebar. The page calls the same backend code as `run.py`, so the numbers match the terminal output. The theme is in `.streamlit/config.toml` and the logo in `assets/logo.svg`.
 
 ## Project layout
 
@@ -46,6 +58,10 @@ xaicdss/
   experiments/
     rq1_rq3.py       do methods disagree? does disagreement warn of errors?
     rq2_synthetic.py what happens when two features are very similar?
+app.py               web front end (Streamlit), connected to the backend
+assets/logo.svg      the XAI logo
+.streamlit/          front-end theme (pastel colours)
+run_app.bat          double-click launcher for the front end on Windows
 run.py               one-file entry point for the whole backend
 run.bat              double-click launcher for Windows (sets everything up)
 tests/               automatic tests (leakage, encoding, score maths)

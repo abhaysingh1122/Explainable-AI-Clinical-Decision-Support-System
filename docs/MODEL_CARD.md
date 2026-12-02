@@ -38,4 +38,4 @@ Performance is similar across gender and the two largest race groups. It is **no
 - "What if" suggestions describe the model's sensitivity, not treatment advice.
 
 ## Human oversight
-The clinician makes every decision; the system only gives a risk, an explanation and a reliability score. A clinician interface with a way to record disagreement is planned for a later phase (report objective 7).
+The clinician makes every decision; the system only gives a risk, an explanation and a reliability score. A simple web front end (`app.py`) shows the risk, factors, reliability score, unusual-patient warning and "what if" result. A way for clinicians to record disagreement is planned for a later phase (report objective 7).
