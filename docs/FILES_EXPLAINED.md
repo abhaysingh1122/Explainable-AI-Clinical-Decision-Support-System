@@ -19,12 +19,18 @@ The one file you run. It reads the options you type (`--patient`, `--model`, `--
 
 ### `app.py`
 The web front end, built with Streamlit (a library that turns a Python script into a web page). Run it with `streamlit run app.py`. It is split into numbered sections:
-1. Loads the trained system once with `pipeline.load_system()` and keeps it in memory (`@st.cache_resource`), so changing patient is fast.
-2. Sidebar: choose the model (XGBoost or EBM) and whether to enter a new patient or pick a test patient.
-3. Gets the patient. `new_patient_form()` shows a form with all 26 fields, pre-filled by `typical_patient()` (the most common value of each field), and builds a one-row table when you press Predict. `test_patient_picker()` instead takes a row from the test set (demo buttons, random, or type a number). Then it calls `engine.assess()` and `counterfactual.search()`, the same backend functions `run.py` uses.
-4. Shows the risk, the reliability score and how unusual the patient is, with a red warning for Low reliability and a yellow warning for unusual patients.
-5. Main factors as a bar chart (red raises risk, green lowers it), plus each method's top 3 factors side by side.
-6. The "what if" table, and, for test patients only, the real outcome hidden in a box for checking the demo.
+1. **Look and feel**: pastel colours and two small helpers, `card()` for the coloured number boxes and `banner()` for messages.
+2. **Connect to the backend**: loads the trained system once with `pipeline.load_system()` and keeps it in memory (`@st.cache_resource`). `past_patients()` reads the 2,000 patients already scored in `results/patient_scores_*.csv`. `my_patients()` reads the patients you added from `data/my_patients.csv`. `analyse()` calls `engine.assess()` and `counterfactual.search()`, the same backend functions `run.py` uses.
+3. **Sidebar**: the logo and the model choice (XGBoost or EBM).
+4. **Pages**, one function each:
+   - `home()`: summary numbers and the three steps.
+   - `records()`: the patient dashboard with filters, a table you can click, and a bar chart of risk levels.
+   - `report()`: everything about one patient: risk, reliability, unusual-patient warning, main reasons chart, each method's top 3, "what if", and the real outcome for past records.
+   - `add_patient()`: the form. `typical_patient()` fills it with the most common value of each field. `save_patient()` analyses the patient with both models and appends a row to `data/my_patients.csv`.
+5. **Navigation**: `st.navigation()` builds the menu from the four pages.
+
+### `assets/logo.svg` and `.streamlit/config.toml`
+The logo (an abstract "XAI": two crossing strokes, a soft peak and a dot) and the theme colours (pastel yellow and light green).
 
 ### `run_app.bat`
 Double-click launcher for the front end on Windows. Sets up `.venv` like `run.bat`, then runs `streamlit run app.py`, which opens the page in your browser.

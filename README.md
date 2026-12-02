@@ -35,20 +35,14 @@ The trained system (`artifacts/system.joblib`) and all results are already inclu
 
 ## The front end
 
-`app.py` is a one-page web front end. Choose XGBoost or EBM in the sidebar, then either:
+`app.py` is a web front end with a pastel theme and four pages (menu on the left):
 
-- **Enter a new patient**: fill in a form (age, past visits, this stay, tests, diabetes medicines, discharge plan) and press Predict. The form starts with a typical patient, so you only change what you know.
-- **Pick a test patient**: a real record from the 15% test set (or one of the two demo patients).
+- **Home**: what the system does, key numbers, and how to use it in three steps.
+- **Patient records**: a dashboard of 2,000 past hospital records (from the test set, never used for training) plus any patients you add. Filter by risk level or reliability, search by ID, and click a row to open its report.
+- **Patient report**: the chance of readmission within 30 days, the main reasons, the reliability score with a warning when it is Low, the unusual-patient warning, the "what if" result, and (for past records) what really happened.
+- **Add patient**: a form for a new patient. Saving stores the patient in `data/my_patients.csv` and analyses them straight away. The model does not learn from new patients.
 
-The page then shows:
-
-- the predicted 30-day readmission risk
-- the main factors that raised or lowered the risk, and each method's top 3
-- the reliability score, with a warning when it is Low
-- the unusual-patient warning
-- the "what if" result
-
-It calls the same backend code as `run.py`, so the numbers match the terminal output.
+Switch between XGBoost and EBM in the sidebar. The page calls the same backend code as `run.py`, so the numbers match the terminal output. The theme is in `.streamlit/config.toml` and the logo in `assets/logo.svg`.
 
 ## Project layout
 
@@ -65,6 +59,8 @@ xaicdss/
     rq1_rq3.py       do methods disagree? does disagreement warn of errors?
     rq2_synthetic.py what happens when two features are very similar?
 app.py               web front end (Streamlit), connected to the backend
+assets/logo.svg      the XAI logo
+.streamlit/          front-end theme (pastel colours)
 run_app.bat          double-click launcher for the front end on Windows
 run.py               one-file entry point for the whole backend
 run.bat              double-click launcher for Windows (sets everything up)
