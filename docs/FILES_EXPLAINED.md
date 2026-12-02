@@ -3,7 +3,7 @@
 Open the files in this order. It follows the data from the raw CSV to the final report for one patient.
 
 ```
-data.py → models.py → explainers.py → reliability.py → counterfactual.py → pipeline.py → run.py
+data.py → models.py → explainers.py → reliability.py → counterfactual.py → pipeline.py → run.py / app.py
                                                                               ↘ experiments/
 ```
 
@@ -16,6 +16,18 @@ Double-click launcher for Windows. The first time, it creates a Python environme
 The one file you run. It reads the options you type (`--patient`, `--model`, `--train` and so on), loads the trained system, and prints the report for a patient.
 - `explain()` prints risk, reliability, main factors, each method's top factors, the "what if" result, and the real outcome.
 - `main()` decides what to do. If the trained models are missing, it trains them first.
+
+### `app.py`
+The web front end, built with Streamlit (a library that turns a Python script into a web page). Run it with `streamlit run app.py`. It is split into numbered sections:
+1. Loads the trained system once with `pipeline.load_system()` and keeps it in memory (`@st.cache_resource`), so changing patient is fast.
+2. Sidebar: choose the model (XGBoost or EBM) and the patient (demo buttons, random, or type a number).
+3. Calls `engine.assess()` and `counterfactual.search()`, the same backend functions `run.py` uses.
+4. Shows the risk, the reliability score and how unusual the patient is, with a red warning for Low reliability and a yellow warning for unusual patients.
+5. Main factors as a bar chart (red raises risk, green lowers it), plus each method's top 3 factors side by side.
+6. The "what if" table, and the real outcome hidden in a box for checking the demo.
+
+### `run_app.bat`
+Double-click launcher for the front end on Windows. Sets up `.venv` like `run.bat`, then runs `streamlit run app.py`, which opens the page in your browser.
 
 ### `requirements.txt`
 The list of Python libraries, with exact versions, so the results can be repeated on any computer.
