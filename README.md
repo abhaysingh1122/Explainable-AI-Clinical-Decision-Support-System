@@ -35,7 +35,12 @@ The trained system (`artifacts/system.joblib`) and all results are already inclu
 
 ## The front end
 
-`app.py` is a one-page web front end. Pick a test patient (or a demo patient) in the sidebar and choose XGBoost or EBM. The page shows:
+`app.py` is a one-page web front end. Choose XGBoost or EBM in the sidebar, then either:
+
+- **Enter a new patient**: fill in a form (age, past visits, this stay, tests, diabetes medicines, discharge plan) and press Predict. The form starts with a typical patient, so you only change what you know.
+- **Pick a test patient**: a real record from the 15% test set (or one of the two demo patients).
+
+The page then shows:
 
 - the predicted 30-day readmission risk
 - the main factors that raised or lowered the risk, and each method's top 3

@@ -20,11 +20,11 @@ The one file you run. It reads the options you type (`--patient`, `--model`, `--
 ### `app.py`
 The web front end, built with Streamlit (a library that turns a Python script into a web page). Run it with `streamlit run app.py`. It is split into numbered sections:
 1. Loads the trained system once with `pipeline.load_system()` and keeps it in memory (`@st.cache_resource`), so changing patient is fast.
-2. Sidebar: choose the model (XGBoost or EBM) and the patient (demo buttons, random, or type a number).
-3. Calls `engine.assess()` and `counterfactual.search()`, the same backend functions `run.py` uses.
+2. Sidebar: choose the model (XGBoost or EBM) and whether to enter a new patient or pick a test patient.
+3. Gets the patient. `new_patient_form()` shows a form with all 26 fields, pre-filled by `typical_patient()` (the most common value of each field), and builds a one-row table when you press Predict. `test_patient_picker()` instead takes a row from the test set (demo buttons, random, or type a number). Then it calls `engine.assess()` and `counterfactual.search()`, the same backend functions `run.py` uses.
 4. Shows the risk, the reliability score and how unusual the patient is, with a red warning for Low reliability and a yellow warning for unusual patients.
 5. Main factors as a bar chart (red raises risk, green lowers it), plus each method's top 3 factors side by side.
-6. The "what if" table, and the real outcome hidden in a box for checking the demo.
+6. The "what if" table, and, for test patients only, the real outcome hidden in a box for checking the demo.
 
 ### `run_app.bat`
 Double-click launcher for the front end on Windows. Sets up `.venv` like `run.bat`, then runs `streamlit run app.py`, which opens the page in your browser.
